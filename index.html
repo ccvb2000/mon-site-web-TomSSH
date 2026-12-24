@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TomSSH : client SSH, Telnet, Raw et série</title>
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+:root{color-scheme:light;--bg:#f3f5f4;--card:#ffffff;--fg:#14211c;--line:#c3cfc9;--acc:#0a7a45;--muted:#5b6d66}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101c18;--card:#172621;--fg:#dce8e2;--line:#2d443a;--acc:#4ade80;--muted:#93aba1}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:32px 18px}
+a{color:var(--acc)}
+h1{font:700 3rem/1.1 ui-monospace,Consolas,monospace;margin:8px 0}
+h2{font-size:1.15rem;margin:0}
+h2.section-title{font-size:1.5rem;margin:40px 0 16px;padding-top:20px;border-top:1px solid var(--line)}
+pre{background:#000;color:#d0d0d0;padding:16px;border-radius:6px;overflow-x:auto}
+pre b{color:#00ff66}
+
+/* Boutons de téléchargement */
+.dl-group{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--bg);padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:700;line-height:1.2}
+.btn svg{width:20px;height:20px;flex-shrink:0}
+.btn-sub{display:block;font-size:.78rem;font-weight:500;opacity:.92}
+.btn.disabled{background:transparent;color:var(--muted);border:1px dashed var(--line);cursor:not-allowed;pointer-events:none}
+
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 28px;margin:32px 0}
+section{border-top:1px solid var(--line);padding:14px 0}
+section p{margin:4px 0}
+
+/* Galerie de captures d'écran */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin:16px 0 32px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:transform .15s ease,box-shadow .15s ease}
+figure:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+figure img{width:100%;height:175px;object-fit:cover;object-position:top left;display:block;cursor:zoom-in;border-bottom:1px solid var(--line)}
+figcaption{padding:10px 12px;font-size:.9rem;line-height:1.35}
+figcaption b{display:block;margin-bottom:2px}
+
+/* Visionneuse (Lightbox) */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:20px;z-index:1000;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:95vw;max-height:92vh;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<main>
+<img src="data:image/png;base64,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" alt="Logo TomSSH" width="96" height="96">
+<h1>TomSSH</h1>
+<p>Un client SSH, Telnet, Raw et série dans l’esprit de PuTTY, écrit en Python.</p>
+<pre><b>user@serveur:~$</b> ls -la
+drwxr-xr-x  5 user user 4096 déc. 12 .</pre>
+
+<div class="dl-group">
+  <a class="btn" href="https://github.com/ccvb2000/TomSSH/releases/download/1.0.0/TomSSH-Setup-1.0.0.exe">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm8.5-1.2L21 2.9v8.6h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.4v-7.1z"/></svg>
+    <span>Télécharger pour Windows<span class="btn-sub">Version 1.0 de test en bêta (~9 Mo)</span></span>
+  </a>
+
+  <a class="btn disabled" href="#" aria-disabled="true">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a3.3 3.3 0 0 1 3.3 3.3c0 1.3-.5 2.5-1 3.5.7.6 1.5 1.3 2 2.2.8 1.5 1.2 3.3 1.4 5l2.3 3.6c.4.6.1 1.4-.6 1.6l-2.8.8-1.4 1.3c-.4.4-1 .3-1.3-.2l-.8-1.4h-2.6l-.8 1.4c-.3.5-.9.6-1.3.2l-1.4-1.3-2.8-.8c-.7-.2-1-1-.6-1.6L6.3 16c.2-1.7.6-3.5 1.4-5 .5-.9 1.3-1.6 2-2.2-.5-1-1-2.2-1-3.5A3.3 3.3 0 0 1 12 2z"/></svg>
+    <span>Linux<span class="btn-sub">Pas encore sorti</span></span>
+  </a>
+
+  <a class="btn disabled" href="#" aria-disabled="true">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.8c0-2.1 1.7-3.2 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.8-2.7-.8-1.4 0-2.7.8-3.4 2-1.5 2.5-.4 6.3 1 8.3.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.2-.8-2.2-3.6zM14.3 6.2c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.6-1.2z"/></svg>
+    <span>macOS<span class="btn-sub">Pas encore sorti</span></span>
+  </a>
+</div>
+<p><a href="https://github.com/ccvb2000/TomSSH/releases">Voir toutes les versions</a></p>
+
+<div class="f">
+<section><h2>Quatre protocoles</h2><p>SSH, Telnet, Raw et port série (câble console, avec détection des ports, vitesse et parité réglables).</p></section>
+<section><h2>Onglets</h2><p>Plusieurs sessions dans une fenêtre, à dupliquer ou reconnecter. Les connexions se sauvegardent par nom.</p></section>
+<section><h2>Authentification SSH</h2><p>Mot de passe, clé privée ou agent SSH. L’empreinte d’un serveur inconnu est affichée avant de lui faire confiance.</p></section>
+<section><h2>Tunnels</h2><p>Redirection locale, distante et dynamique (SOCKS5).</p></section>
+<section><h2>Vrai terminal</h2><p>Couleurs, vim et htop, historique de 5 000 lignes par défaut, copie automatique à la sélection.</p></section>
+<section><h2>À votre goût</h2><p>Sept thèmes, couleurs et police personnalisables, plein écran.</p></section>
+</div>
+
+<h2 class="section-title">Aperçu de l’interface</h2>
+<p>Cliquez sur une capture d’écran pour l’afficher en grand.</p>
+<div class="gallery">
+<figure>
+<img src="session.png" alt="Configuration - Session">
+<figcaption><b>Session &amp; Port série</b>Choix du protocole, réglages COM et sessions enregistrées.</figcaption>
+</figure>
+<figure>
+<img src="terminal.png" alt="Configuration - Terminal et Apparence">
+<figcaption><b>Terminal / Apparence</b>Police, 7 thèmes, couleurs personnalisables et aperçu en direct.</figcaption>
+</figure>
+<figure>
+<img src="connexion.png" alt="Configuration - Connexion">
+<figcaption><b>Connexion</b>Identifiant, délai, keep-alive et type de terminal (xterm-256color).</figcaption>
+</figure>
+<figure>
+<img src="ssh-auth.png" alt="Configuration - SSH Authentification">
+<figcaption><b>SSH - Authentification</b>Clé privée, agent SSH et compression (mots de passe non stockés).</figcaption>
+</figure>
+<figure>
+<img src="ssh-tunnels.png" alt="Configuration - SSH Tunnels">
+<figcaption><b>SSH - Tunnels (ports)</b>Redirections locales, distantes et proxy SOCKS5 dynamique.</figcaption>
+</figure>
+<figure>
+<img src="menu-session.png" alt="Menu Session">
+<figcaption><b>Menu Session</b>Nouvelle connexion (Ctrl+T), dupliquer, reconnecter et fermer.</figcaption>
+</figure>
+<figure>
+<img src="menu-edition.png" alt="Menu Édition">
+<figcaption><b>Menu Édition</b>Copier, coller et effacer l’historique du terminal.</figcaption>
+</figure>
+<figure>
+<img src="menu-affichage.png" alt="Menu Affichage">
+<figcaption><b>Menu Affichage</b>Agrandir/réduire la police et mode plein écran (F11).</figcaption>
+</figure>
+<figure>
+<img src="apropos.png" alt="Fenêtre À propos">
+<figcaption><b>À propos</b>Version, liens GitHub, communauté r/HardwareReseau et site web.</figcaption>
+</figure>
+</div>
+
+<h2>Installation</h2>
+<p><b>Windows :</b> téléchargez l’installateur, lancez-le et suivez les étapes.</p>
+<p><b>Depuis le code source :</b> installez Python 3 avec Tkinter, récupérez <code>tomssh.pyw</code> sur <a href="https://github.com/ccvb2000/TomSSH">le dépôt GitHub</a> et double-cliquez dessus. S’il manque paramiko, pyte ou pyserial, TomSSH propose de les installer.</p>
+<p>SHA-256 de l’installateur :<br><code style="overflow-wrap:anywhere">cb52ba0e4a22e6583f6d6594cd30548a28ae1691e2d43473af68de693acda67c</code></p>
+<p>Les mots de passe et phrases secrètes ne sont jamais enregistrés sur le disque. Telnet et Raw ne sont pas chiffrés : préférez SSH.</p>
+<p><a href="https://www.reddit.com/r/HardwareReseau/">Communauté r/HardwareReseau</a> | <a href="https://github.com/ccvb2000/TomSSH">TomSSH sur GitHub</a></p>
+</main>
+
+<div class="lightbox" id="lightbox"><img id="lightbox-img" alt="Aperçu agrandi"></div>
+<script>
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lightbox-img');
+document.querySelectorAll('.gallery img').forEach(img => {
+  img.addEventListener('click', () => {
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lb.classList.add('open');
+  });
+});
+lb.addEventListener('click', () => lb.classList.remove('open'));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') lb.classList.remove('open');
+});
+</script>
+</body>
+</html>
