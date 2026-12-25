@@ -195,7 +195,7 @@ drwxr-xr-x  5 user user 4096 déc. 12 .</pre>
 <script>
 const OS_META = {
   all: '<b>Vue complète</b> — Toutes les versions, fonctionnalités et captures.',
-  windows: '<b>Édition Windows</b> — Installateur bêta 1.0 disponible, fonctionnalités et captures Windows.',
+  windows: '<b>Édition Windows</b> — Installateur disponible, fonctionnalités et captures Windows.',
   linux: '<b>Édition Linux</b> — Build native à venir ; fonctionnalités prévues et lancement source.',
   macos: '<b>Édition macOS</b> — Paquet à venir ; fonctionnalités prévues et lancement source.'
 };
@@ -244,6 +244,32 @@ lb.addEventListener('click', () => lb.classList.remove('open'));
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') lb.classList.remove('open');
 });
+</script>
+<script>
+// Affiche et télécharge automatiquement la dernière release GitHub.
+// En cas d'échec, les liens écrits dans la page restent en place.
+fetch('https://api.github.com/repos/ccvb2000/TomSSH/releases/latest')
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(release => {
+    const file = release.assets.find(a => /^TomSSH-Setup.*\.exe$/i.test(a.name));
+    if (!file) return;
+    const version = release.tag_name.replace(/^v/i, '');
+    const size = (file.size / 1048576).toFixed(1).replace('.', ',');
+
+    document.querySelectorAll('a[href*="TomSSH-Setup-"]').forEach(link => {
+      link.href = file.browser_download_url;
+      const sub = link.querySelector('.btn-sub');
+      if (sub) sub.textContent = `Version ${version} (~${size} Mo)`;
+    });
+
+    const sha = (file.digest || '').replace('sha256:', '');
+    document.querySelectorAll('code').forEach(code => {
+      const text = code.textContent.trim();
+      if (/^TomSSH-Setup-.*\.exe$/i.test(text)) code.textContent = file.name;
+      else if (/^[0-9a-f]{62,64}$/i.test(text)) code.textContent = sha || 'voir la page de la release';
+    });
+  })
+  .catch(err => console.warn('Version GitHub indisponible :', err));
 </script>
 </body>
 </html>
