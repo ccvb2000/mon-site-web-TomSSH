@@ -13,14 +13,9 @@ body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,sans-
 main{max-width:860px;margin:auto;padding:32px 18px}
 a{color:var(--acc)}
 
-/* Logo + système saisonnier */
+/* Logo */
 .logo-wrap{position:relative;display:inline-block;width:96px;height:96px}
 .logo{width:96px;height:96px;object-fit:contain;border-radius:16px;display:block;transition:box-shadow .25s ease}
-.logo-badge{position:absolute;top:-14px;right:-14px;font-size:34px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));pointer-events:none;user-select:none}
-.logo-sub-badge{position:absolute;bottom:-6px;left:-10px;font-size:22px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));pointer-events:none;user-select:none}
-.logo-wrap.season-noel .logo{box-shadow:0 0 0 3px #d62828,0 0 18px rgba(214,40,40,.4)}
-.logo-wrap.season-paques .logo{box-shadow:0 0 0 3px #ec4899,0 0 16px rgba(236,72,153,.35)}
-.logo-wrap.season-halloween .logo{box-shadow:0 0 0 3px #f97316,0 0 18px rgba(249,115,22,.45)}
 
 h1{font:700 3rem/1.1 ui-monospace,Consolas,monospace;margin:8px 0}
 h2{font-size:1.15rem;margin:0}
@@ -64,8 +59,6 @@ figcaption b{display:block;margin-bottom:2px}
 <main>
 <div class="logo-wrap" id="logo-wrap">
   <img class="logo" src="data:image/png;base64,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" alt="Logo TomSSH" width="96" height="96">
-  <span class="logo-badge" id="logo-badge" aria-hidden="true"></span>
-  <span class="logo-sub-badge" id="logo-sub-badge" aria-hidden="true"></span>
 </div>
 <h1>TomSSH</h1>
 <p>Un client SSH, Telnet, Raw et série dans l’esprit de PuTTY, écrit en Python.</p>
@@ -224,64 +217,6 @@ drwxr-xr-x  5 user user 4096 déc. 12 .</pre>
 
 <div class="lightbox" id="lightbox"><img id="lightbox-img" alt="Aperçu agrandi"></div>
 <script>
-// === Logo saisonnier automatique (Noël, Pâques, Halloween) ===
-(function applySeasonalLogo() {
-  const wrap = document.getElementById('logo-wrap');
-  const badge = document.getElementById('logo-badge');
-  const sub = document.getElementById('logo-sub-badge');
-
-  function getEasterDate(year) {
-    const f = Math.floor;
-    const G = year % 19;
-    const C = f(year / 100);
-    const H = (C - f(C / 4) - f((8 * C + 13) / 25) + 19 * G + 15) % 30;
-    const I = H - f(H / 28) * (1 - f(29 / (H + 1)) * f((21 - G) / 11));
-    const J = (year + f(year / 4) + I + 2 - C + f(C / 4)) % 7;
-    const L = I - J;
-    const month = 3 + f((L + 40) / 44);
-    const day = L + 28 - 31 * f(month / 4);
-    return new Date(year, month - 1, day);
-  }
-
-  function detectSeason() {
-    const force = new URLSearchParams(location.search).get('saison');
-    if (force) return force.toLowerCase();
-
-    const now = new Date();
-    const y = now.getFullYear();
-    const m = now.getMonth() + 1;
-    const d = now.getDate();
-
-    // Noël : du 1er décembre au 6 janvier
-    if ((m === 12 && d >= 1) || (m === 1 && d <= 6)) return 'noel';
-
-    // Halloween : du 20 octobre au 2 novembre
-    if ((m === 10 && d >= 20) || (m === 11 && d <= 2)) return 'halloween';
-
-    // Pâques : de 7 jours avant à 3 jours après la date de Pâques
-    const easter = getEasterDate(y);
-    const diffDays = (now - easter) / 86400000;
-    if (diffDays >= -7 && diffDays <= 3) return 'paques';
-
-    return '';
-  }
-
-  const season = detectSeason();
-  if (season === 'noel') {
-    wrap.classList.add('season-noel');
-    badge.textContent = '🎅';
-    sub.textContent = '❄️';
-  } else if (season === 'paques') {
-    wrap.classList.add('season-paques');
-    badge.textContent = '🐰';
-    sub.textContent = '🥚';
-  } else if (season === 'halloween') {
-    wrap.classList.add('season-halloween');
-    badge.textContent = '🎃';
-    sub.textContent = '👻';
-  }
-})();
-
 // === Sélecteur d'OS ===
 const OS_META = {
   all: '<b>Vue complète</b> — Toutes les versions, fonctionnalités et captures.',
