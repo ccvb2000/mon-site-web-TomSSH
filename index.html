@@ -67,9 +67,9 @@ drwxr-xr-x  5 user user 4096 déc. 12 .</pre>
 </div>
 
 <div class="dl-group">
-  <a class="btn" data-os="windows" href="https://github.com/ccvb2000/TomSSH/releases/download/1.0.0/TomSSH-Setup-1.0.0.exe">
+  <a class="btn" data-os="windows" href="https://github.com/ccvb2000/TomSSH/releases/download/1.3.0/TomSSH-Setup-1.3.0.exe">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm8.5-1.2L21 2.9v8.6h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.4v-7.1z"/></svg>
-    <span>Télécharger pour Windows<span class="btn-sub">Version 1.0 de test en bêta (~9 Mo)</span></span>
+    <span>Télécharger pour Windows<span class="btn-sub">Version 1.3.0</span></span>
   </a>
 
   <a class="btn disabled" data-os="linux" href="#" aria-disabled="true">
@@ -77,11 +77,16 @@ drwxr-xr-x  5 user user 4096 déc. 12 .</pre>
     <span>Linux<span class="btn-sub">Pas encore sorti</span></span>
   </a>
 
-  <a class="btn disabled" data-os="macos" href="#" aria-disabled="true">
+  <a class="btn disabled" data-os="macos" data-arch="arm64" href="#" aria-disabled="true">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.8c0-2.1 1.7-3.2 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.8-2.7-.8-1.4 0-2.7.8-3.4 2-1.5 2.5-.4 6.3 1 8.3.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.2-.8-2.2-3.6zM14.3 6.2c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.6-1.2z"/></svg>
-    <span>macOS<span class="btn-sub">Pas encore sorti</span></span>
+    <span>macOS Apple Silicon<span class="btn-sub">Pas encore sorti</span></span>
+  </a>
+  <a class="btn disabled" data-os="macos" data-arch="x86_64" href="#" aria-disabled="true">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.8c0-2.1 1.7-3.2 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.8-2.7-.8-1.4 0-2.7.8-3.4 2-1.5 2.5-.4 6.3 1 8.3.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.2-.8-2.2-3.6zM14.3 6.2c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.6-1.2z"/></svg>
+    <span>macOS Intel<span class="btn-sub">Pas encore sorti</span></span>
   </a>
 </div>
+<p data-os-help="macos"><b>⚠️ La version macOS est en bêta et comporte quelques bugs.</b><br>Mac : menu Pomme &gt; « À propos de ce Mac ». Puce Apple M1 ou plus récente : Apple Silicon. Processeur Intel : Intel.</p>
 <p><a href="https://github.com/ccvb2000/TomSSH/releases">Voir toutes les versions</a></p>
 
 <div class="os-banner" id="os-banner" aria-live="polite"></div>
@@ -100,25 +105,26 @@ drwxr-xr-x  5 user user 4096 déc. 12 .</pre>
   <h2 class="section-title">Aperçu de l’interface</h2>
   <p>Cliquez sur une capture d’écran pour l’afficher en grand.</p>
   <div class="gallery">
-  <figure><img src="session.png" alt="Configuration - Session"><figcaption><b>Session &amp; Port série</b>Choix du protocole, réglages COM et sessions enregistrées.</figcaption></figure>
-  <figure><img src="terminal.png" alt="Configuration - Terminal et Apparence"><figcaption><b>Terminal / Apparence</b>Police, 7 thèmes, couleurs personnalisables et aperçu en direct.</figcaption></figure>
-  <figure><img src="connexion.png" alt="Configuration - Connexion"><figcaption><b>Connexion</b>Identifiant, délai, keep-alive et type de terminal (xterm-256color).</figcaption></figure>
-  <figure><img src="ssh-auth.png" alt="Configuration - SSH Authentification"><figcaption><b>SSH - Authentification</b>Clé privée, agent SSH et compression (mots de passe non stockés).</figcaption></figure>
-  <figure><img src="ssh-tunnels.png" alt="Configuration - SSH Tunnels"><figcaption><b>SSH - Tunnels (ports)</b>Redirections locales, distantes et proxy SOCKS5 dynamique.</figcaption></figure>
-  <figure><img src="menu-session.png" alt="Menu Session"><figcaption><b>Menu Session</b>Nouvelle connexion (Ctrl+T), dupliquer, reconnecter et fermer.</figcaption></figure>
-  <figure><img src="menu-edition.png" alt="Menu Édition"><figcaption><b>Menu Édition</b>Copier, coller et effacer l’historique du terminal.</figcaption></figure>
-  <figure><img src="menu-affichage.png" alt="Menu Affichage"><figcaption><b>Menu Affichage</b>Agrandir/réduire la police et mode plein écran (F11).</figcaption></figure>
-  <figure><img src="apropos.png" alt="Fenêtre À propos"><figcaption><b>À propos</b>Version, liens GitHub, communauté r/HardwareReseau et site web.</figcaption></figure>
-  <figure><img src="win-ssh-identifiant.png" alt="Connexion SSH - Identifiant"><figcaption><b>Connexion SSH (Identifiant)</b>Saisie rapide de l’utilisateur avant l’ouverture du shell.</figcaption></figure>
-  <figure><img src="win-ssh-mdp.png" alt="Connexion SSH - Mot de passe"><figcaption><b>Connexion SSH (Mot de passe)</b>Authentification interactive sans stockage disque.</figcaption></figure>
-  <figure><img src="win-barre-etat.png" alt="Barre d'état"><figcaption><b>Barre d’état</b>Dimensions, protocole, durée, débits et état de connexion.</figcaption></figure>
-  <figure><img src="win-session-pfsense.png" alt="Session SSH active pfSense"><figcaption><b>Session active</b>Connexion SSH établie vers pfSense (statut Connecté).</figcaption></figure>
+  <figure><img src="windows/session.png" alt="Configuration - Session"><figcaption><b>Session &amp; Port série</b>Choix du protocole, réglages COM et sessions enregistrées.</figcaption></figure>
+  <figure><img src="windows/terminal.png" alt="Configuration - Terminal et Apparence"><figcaption><b>Terminal / Apparence</b>Police, 7 thèmes, couleurs personnalisables et aperçu en direct.</figcaption></figure>
+  <figure><img src="windows/connexion.png" alt="Configuration - Connexion"><figcaption><b>Connexion</b>Identifiant, délai, keep-alive et type de terminal (xterm-256color).</figcaption></figure>
+  <figure><img src="windows/ssh-auth.png" alt="Configuration - SSH Authentification"><figcaption><b>SSH - Authentification</b>Clé privée, agent SSH et compression (mots de passe non stockés).</figcaption></figure>
+  <figure><img src="windows/ssh-tunnels.png" alt="Configuration - SSH Tunnels"><figcaption><b>SSH - Tunnels (ports)</b>Redirections locales, distantes et proxy SOCKS5 dynamique.</figcaption></figure>
+  <figure><img src="windows/menu-session.png" alt="Menu Session"><figcaption><b>Menu Session</b>Nouvelle connexion (Ctrl+T), dupliquer, reconnecter et fermer.</figcaption></figure>
+  <figure><img src="windows/menu-edition.png" alt="Menu Édition"><figcaption><b>Menu Édition</b>Copier, coller et effacer l’historique du terminal.</figcaption></figure>
+  <figure><img src="windows/menu-affichage.png" alt="Menu Affichage"><figcaption><b>Menu Affichage</b>Agrandir/réduire la police et mode plein écran (F11).</figcaption></figure>
+  <figure><img src="windows/apropos.png" alt="Fenêtre À propos"><figcaption><b>À propos</b>Version, liens GitHub, communauté r/HardwareReseau et site web.</figcaption></figure>
+  <figure><img src="windows/win-ssh-identifiant.png" alt="Connexion SSH - Identifiant"><figcaption><b>Connexion SSH (Identifiant)</b>Saisie rapide de l’utilisateur avant l’ouverture du shell.</figcaption></figure>
+  <figure><img src="windows/win-ssh-mdp.png" alt="Connexion SSH - Mot de passe"><figcaption><b>Connexion SSH (Mot de passe)</b>Authentification interactive sans stockage disque.</figcaption></figure>
+  <figure><img src="windows/win-barre-etat.png" alt="Barre d'état"><figcaption><b>Barre d’état</b>Dimensions, protocole, durée, débits et état de connexion.</figcaption></figure>
+  <figure><img src="windows/win-session-pfsense.png" alt="Session SSH active pfSense"><figcaption><b>Session active</b>Connexion SSH établie vers pfSense (statut Connecté).</figcaption></figure>
   </div>
 
   <h2>Installation</h2>
   <p><b>Windows :</b> téléchargez l’installateur, lancez-le et suivez les étapes.</p>
-  <p><b>Depuis le code source :</b> installez Python 3 avec Tkinter, récupérez <code>tomssh.pyw</code> sur <a href="https://github.com/ccvb2000/TomSSH">le dépôt GitHub</a> et double-cliquez dessus. S’il manque paramiko, pyte ou pyserial, TomSSH propose de les installer.</p>
-  <p>SHA-256 de l’installateur :<br><code style="overflow-wrap:anywhere">cb52ba0e4a22e6583f6d6594cd30548a28ae1691e2d43473af68de693acda67c</code></p>
+  <p class="mac-ready" hidden><b>macOS :</b> ouvrez le <code>.dmg</code> et glissez TomSSH dans Applications. Si macOS bloque l’application : Réglages Système &gt; Confidentialité et sécurité &gt; « Ouvrir quand même ».</p>
+  <p><b>Depuis le code source :</b> installez Python 3 avec Tkinter, récupérez <code>tomssh.py</code> sur <a href="https://github.com/ccvb2000/TomSSH">le dépôt GitHub</a> et double-cliquez dessus. S’il manque paramiko, pyte ou pyserial, TomSSH propose de les installer.</p>
+  <p>SHA-256 de l’installateur :<br><code style="overflow-wrap:anywhere">7770053617fe422aa16bfe96bdf2e452e9cce55ad253b25b0af0a534500a6355</code></p>
 </div>
 
 <!-- Vue dédiée Windows -->
@@ -135,24 +141,24 @@ drwxr-xr-x  5 user user 4096 déc. 12 .</pre>
   <h2 class="section-title">Captures d’écran — Windows</h2>
   <p>Cliquez sur une capture d’écran pour l’afficher en grand.</p>
   <div class="gallery">
-  <figure><img src="session.png" alt="Configuration - Session"><figcaption><b>Session &amp; Port série</b>Choix du protocole, réglages COM et sessions enregistrées.</figcaption></figure>
-  <figure><img src="terminal.png" alt="Configuration - Terminal et Apparence"><figcaption><b>Terminal / Apparence</b>Police, 7 thèmes, couleurs personnalisables et aperçu en direct.</figcaption></figure>
-  <figure><img src="connexion.png" alt="Configuration - Connexion"><figcaption><b>Connexion</b>Identifiant, délai, keep-alive et type de terminal (xterm-256color).</figcaption></figure>
-  <figure><img src="ssh-auth.png" alt="Configuration - SSH Authentification"><figcaption><b>SSH - Authentification</b>Clé privée, agent SSH et compression.</figcaption></figure>
-  <figure><img src="ssh-tunnels.png" alt="Configuration - SSH Tunnels"><figcaption><b>SSH - Tunnels (ports)</b>Redirections locales, distantes et proxy SOCKS5.</figcaption></figure>
-  <figure><img src="menu-session.png" alt="Menu Session"><figcaption><b>Menu Session</b>Nouvelle connexion (Ctrl+T), dupliquer, reconnecter et fermer.</figcaption></figure>
-  <figure><img src="menu-edition.png" alt="Menu Édition"><figcaption><b>Menu Édition</b>Copier, coller et effacer l’historique.</figcaption></figure>
-  <figure><img src="menu-affichage.png" alt="Menu Affichage"><figcaption><b>Menu Affichage</b>Zoom police et plein écran (F11).</figcaption></figure>
-  <figure><img src="apropos.png" alt="Fenêtre À propos"><figcaption><b>À propos</b>Version, liens GitHub et communauté.</figcaption></figure>
-  <figure><img src="win-ssh-identifiant.png" alt="Connexion SSH - Identifiant"><figcaption><b>Connexion SSH (Identifiant)</b>Saisie rapide de l’utilisateur.</figcaption></figure>
-  <figure><img src="win-ssh-mdp.png" alt="Connexion SSH - Mot de passe"><figcaption><b>Connexion SSH (Mot de passe)</b>Authentification interactive en mémoire.</figcaption></figure>
-  <figure><img src="win-barre-etat.png" alt="Barre d'état"><figcaption><b>Barre d’état</b>Débits, pics, total et état de connexion.</figcaption></figure>
-  <figure><img src="win-session-pfsense.png" alt="Session SSH active pfSense"><figcaption><b>Session active</b>Connexion SSH établie vers pfSense.</figcaption></figure>
+  <figure><img src="windows/session.png" alt="Configuration - Session"><figcaption><b>Session &amp; Port série</b>Choix du protocole, réglages COM et sessions enregistrées.</figcaption></figure>
+  <figure><img src="windows/terminal.png" alt="Configuration - Terminal et Apparence"><figcaption><b>Terminal / Apparence</b>Police, 7 thèmes, couleurs personnalisables et aperçu en direct.</figcaption></figure>
+  <figure><img src="windows/connexion.png" alt="Configuration - Connexion"><figcaption><b>Connexion</b>Identifiant, délai, keep-alive et type de terminal (xterm-256color).</figcaption></figure>
+  <figure><img src="windows/ssh-auth.png" alt="Configuration - SSH Authentification"><figcaption><b>SSH - Authentification</b>Clé privée, agent SSH et compression.</figcaption></figure>
+  <figure><img src="windows/ssh-tunnels.png" alt="Configuration - SSH Tunnels"><figcaption><b>SSH - Tunnels (ports)</b>Redirections locales, distantes et proxy SOCKS5.</figcaption></figure>
+  <figure><img src="windows/menu-session.png" alt="Menu Session"><figcaption><b>Menu Session</b>Nouvelle connexion (Ctrl+T), dupliquer, reconnecter et fermer.</figcaption></figure>
+  <figure><img src="windows/menu-edition.png" alt="Menu Édition"><figcaption><b>Menu Édition</b>Copier, coller et effacer l’historique.</figcaption></figure>
+  <figure><img src="windows/menu-affichage.png" alt="Menu Affichage"><figcaption><b>Menu Affichage</b>Zoom police et plein écran (F11).</figcaption></figure>
+  <figure><img src="windows/apropos.png" alt="Fenêtre À propos"><figcaption><b>À propos</b>Version, liens GitHub et communauté.</figcaption></figure>
+  <figure><img src="windows/win-ssh-identifiant.png" alt="Connexion SSH - Identifiant"><figcaption><b>Connexion SSH (Identifiant)</b>Saisie rapide de l’utilisateur.</figcaption></figure>
+  <figure><img src="windows/win-ssh-mdp.png" alt="Connexion SSH - Mot de passe"><figcaption><b>Connexion SSH (Mot de passe)</b>Authentification interactive en mémoire.</figcaption></figure>
+  <figure><img src="windows/win-barre-etat.png" alt="Barre d'état"><figcaption><b>Barre d’état</b>Débits, pics, total et état de connexion.</figcaption></figure>
+  <figure><img src="windows/win-session-pfsense.png" alt="Session SSH active pfSense"><figcaption><b>Session active</b>Connexion SSH établie vers pfSense.</figcaption></figure>
   </div>
 
   <h2>Installation — Windows</h2>
-  <p>Téléchargez <code>TomSSH-Setup-1.0.0.exe</code>, lancez-le et suivez les étapes.</p>
-  <p>SHA-256 :<br><code style="overflow-wrap:anywhere">cb52ba0e4a22e6583f6d6594cd30548a28ae1691e2d43473af68de693acda67c</code></p>
+  <p>Téléchargez <code>TomSSH-Setup-1.3.0.exe</code>, lancez-le et suivez les étapes.</p>
+  <p>SHA-256 :<br><code style="overflow-wrap:anywhere">7770053617fe422aa16bfe96bdf2e452e9cce55ad253b25b0af0a534500a6355</code></p>
 </div>
 
 <!-- Vue dédiée Linux -->
@@ -166,13 +172,15 @@ drwxr-xr-x  5 user user 4096 déc. 12 .</pre>
 
   <h2 class="section-title">Captures d’écran — Linux</h2>
   <div class="empty-os">Aucune capture dédiée à la build Linux n’a encore été ajoutée.</div>
+  <div class="gallery" data-folder="linux"></div>
 
   <h2>Installation — Linux</h2>
-  <p>Le paquet natif n’est pas encore publié. En attendant : installez Python 3 + Tkinter, récupérez <code>tomssh.pyw</code> sur <a href="https://github.com/ccvb2000/TomSSH">GitHub</a> et lancez-le.</p>
+  <p>Le paquet natif n’est pas encore publié. En attendant : installez Python 3 + Tkinter, récupérez <code>tomssh.py</code> sur <a href="https://github.com/ccvb2000/TomSSH">GitHub</a> et lancez-le.</p>
 </div>
 
 <!-- Vue dédiée macOS -->
 <div id="view-macos" hidden>
+  <div class="os-banner">⚠️ <b>Version macOS en bêta :</b> elle comporte encore quelques bugs. Vous pouvez les <a href="https://github.com/ccvb2000/TomSSH/issues">signaler sur GitHub</a>.</div>
   <div class="f">
   <section><h2>Ports série macOS</h2><p>Support prévu des adaptateurs USB-série <code>/dev/cu.*</code>.</p></section>
   <section><h2>Authentification SSH</h2><p>Clés privées, agent SSH et vérification d’empreinte.</p></section>
@@ -182,9 +190,10 @@ drwxr-xr-x  5 user user 4096 déc. 12 .</pre>
 
   <h2 class="section-title">Captures d’écran — macOS</h2>
   <div class="empty-os">Aucune capture dédiée à la build macOS n’a encore été ajoutée.</div>
+  <div class="gallery" data-folder="macos"></div>
 
   <h2>Installation — macOS</h2>
-  <p>Le paquet macOS n’est pas encore sorti. En attendant : Python 3 avec Tkinter et <code>tomssh.pyw</code> depuis <a href="https://github.com/ccvb2000/TomSSH">GitHub</a>.</p>
+  <p><span class="mac-ready" hidden>Téléchargez le fichier <code>.dmg</code> adapté à votre Mac, ouvrez-le et glissez TomSSH dans Applications. L’application n’est pas notariée par Apple : si macOS la bloque, allez dans Réglages Système &gt; Confidentialité et sécurité, puis « Ouvrir quand même ».</span><span class="mac-soon">Le paquet macOS n’est pas encore sorti. En attendant : Python 3 avec Tkinter et <code>tomssh.py</code> depuis <a href="https://github.com/ccvb2000/TomSSH">GitHub</a>.</span></p>
 </div>
 
 <p>Les mots de passe et phrases secrètes ne sont jamais enregistrés sur le disque. Telnet et Raw ne sont pas chiffrés : préférez SSH.</p>
@@ -197,7 +206,7 @@ const OS_META = {
   all: '<b>Vue complète</b> — Toutes les versions, fonctionnalités et captures.',
   windows: '<b>Édition Windows</b> — Installateur disponible, fonctionnalités et captures Windows.',
   linux: '<b>Édition Linux</b> — Build native à venir ; fonctionnalités prévues et lancement source.',
-  macos: '<b>Édition macOS</b> — Paquet à venir ; fonctionnalités prévues et lancement source.'
+  macos: '<b>Édition macOS</b> — Téléchargement, installation et fonctionnalités.'
 };
 
 const tabs = [...document.querySelectorAll('.os-tab')];
@@ -217,6 +226,7 @@ function selectOS(os) {
     t.setAttribute('aria-selected', String(active));
   });
 
+  document.querySelector('[data-os-help]').hidden = os !== 'all' && os !== 'macos';
   banner.innerHTML = OS_META[os] || OS_META.all;
 
   dlButtons.forEach(btn => {
@@ -230,6 +240,26 @@ function selectOS(os) {
 
 tabs.forEach(tab => tab.addEventListener('click', () => selectOS(tab.dataset.os)));
 selectOS('all');
+
+// Galeries macOS et Linux : mêmes noms de fichiers que dans windows/.
+// Seules les images qui existent dans le dossier s'affichent.
+document.querySelectorAll('.gallery[data-folder]').forEach(gallery => {
+  const folder = gallery.dataset.folder;
+  const empty = gallery.previousElementSibling;
+  document.querySelectorAll('#view-windows .gallery figure').forEach(model => {
+    const figure = model.cloneNode(true);
+    const img = figure.querySelector('img');
+    const caption = figure.querySelector('figcaption').lastChild;
+    caption.textContent = caption.textContent
+      .replace('réglages COM', 'réglages du port série')
+      .replace('Ctrl+T', folder === 'macos' ? 'Cmd+T' : 'Ctrl+T')
+      .replace(' et plein écran (F11)', folder === 'macos' ? ' et plein écran' : ' et plein écran (F11)');
+    figure.hidden = true;
+    img.onload = () => { figure.hidden = false; empty.hidden = true; };
+    img.src = img.getAttribute('src').replace('windows/', folder + '/');
+    gallery.appendChild(figure);
+  });
+});
 
 const lb = document.getElementById('lightbox');
 const lbImg = document.getElementById('lightbox-img');
@@ -251,6 +281,19 @@ document.addEventListener('keydown', e => {
 fetch('https://api.github.com/repos/ccvb2000/TomSSH/releases/latest')
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
   .then(release => {
+    // macOS : chaque bouton s'active seulement si son .dmg existe dans la release.
+    document.querySelectorAll('a[data-arch]').forEach(link => {
+      const dmg = release.assets.find(a => a.name === `TomSSH-mac-${link.dataset.arch}.dmg`);
+      if (!dmg) return;
+      link.href = dmg.browser_download_url;
+      link.classList.remove('disabled');
+      link.removeAttribute('aria-disabled');
+      link.querySelector('.btn-sub').textContent =
+        `Version ${release.tag_name.replace(/^v/i, '')} (~${(dmg.size / 1048576).toFixed(1).replace('.', ',')} Mo), bêta`;
+      document.querySelectorAll('.mac-ready').forEach(e => e.hidden = false);
+      document.querySelectorAll('.mac-soon').forEach(e => e.hidden = true);
+    });
+
     const file = release.assets.find(a => /^TomSSH-Setup.*\.exe$/i.test(a.name));
     if (!file) return;
     const version = release.tag_name.replace(/^v/i, '');
